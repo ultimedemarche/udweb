@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultime Dèmarche | Luxury Streetwear</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header id="header">
+            <div class="container">
+                <div class="logo"><a href="#" onclick="router('home'); return false;">ULTIME DÈMARCHE</a></div>
+                <nav class="nav desktop-nav">
+                    <a href="#" onclick="router('home'); return false;" class="nav-link">Home</a>
+                    <a href="#" onclick="router('shop'); return false;" class="nav-link">Shop</a>
+                    <a href="#" class="nav-link">Collections</a>
+                    <a href="#" class="nav-link">About</a>
+                </nav>
+                <div class="actions">
+                    <button class="icon-btn" aria-label="Search"><i data-lucide="search"></i></button>
+                    <button class="icon-btn" aria-label="Cart" onclick="toggleCart()">
+                        <div style="position: relative;">
+                            <i data-lucide="shopping-bag"></i>
+                            <span id="cart-badge" class="cart-badge" style="display: none;">0</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Home View -->
+            <div id="home-view" class="view active">
+                <section class="hero">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <h1>Elegance in <span class="gold-text">Darkness</span></h1>
+                        <p>Redefining luxury streetwear for the modern era.</p>
+                        <button class="btn btn-primary btn-large" onclick="router('shop')">
+                            Shop Collection <i data-lucide="arrow-right" style="margin-left: 10px;"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="section container">
+                    <div class="section-header">
+                        <h2>Latest Drops</h2>
+                        <a href="#" onclick="router('shop'); return false;" class="view-all">View All</a>
+                    </div>
+                    <div class="grid" id="featured-grid">
+                        <!-- Products injected here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Shop View -->
+            <div id="shop-view" class="view">
+                <div class="container">
+                    <div style="text-align: center; padding: 4rem 0;">
+                        <h1 style="font-size: 3rem; color: var(--color-gold); text-transform: uppercase;">Shop
+                            Collection</h1>
+                    </div>
+                    <!-- Categories -->
+                    <div
+                        style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap;">
+                        <button class="btn btn-outline btn-small" onclick="filterShop('All')">All</button>
+                        <button class="btn btn-outline btn-small" onclick="filterShop('Hoodies')">Hoodies</button>
+                        <button class="btn btn-outline btn-small" onclick="filterShop('T-Shirts')">T-Shirts</button>
+                        <button class="btn btn-outline btn-small" onclick="filterShop('Pants')">Pants</button>
+                    </div>
+                    <div class="grid" id="shop-grid">
+                        <!-- Products injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Detail View -->
+            <div id="product-view" class="view">
+                <div class="container" style="padding-top: 2rem;">
+                    <button onclick="router('shop')"
+                        style="background:none; color: #888; display:flex; align-items:center; margin-bottom: 2rem;">
+                        <i data-lucide="arrow-left" style="margin-right: 0.5rem;"></i> Back
+                    </button>
+                    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 4rem;" id="product-detail-content">
+                        <!-- Details injected here -->
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Cart Drawer -->
+        <div id="cart-backdrop" class="cart-backdrop" onclick="toggleCart()"></div>
+        <div id="cart-drawer" class="cart-drawer">
+            <div class="cart-header">
+                <h2>Your Cart (<span id="cart-count-header">0</span>)</h2>
+                <button class="icon-btn" onclick="toggleCart()"><i data-lucide="x"></i></button>
+            </div>
+            <div id="cart-items" class="cart-items">
+                <!-- Cart items -->
+                <p style="text-align: center; color: #888; margin-top: 2rem;">Your cart is empty.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Subtotal</span>
+                    <span id="cart-total-price">$0.00</span>
+                </div>
+                <button class="btn btn-primary btn-large" style="width: 100%;">Checkout</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <h3>ULTIME DÈMARCHE</h3>
+                        <p style="color: #888;">Redefining luxury streetwear.</p>
+                    </div>
+                    <div class="footer-links">
+                        <div>
+                            <h4 style="color: var(--color-gold); margin-bottom: 1rem;">Shop</h4>
+                            <a href="#">New Arrivals</a>
+                            <a href="#">Best Sellers</a>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--color-gold); margin-bottom: 1rem;">Help</h4>
+                            <a href="#">Shipping</a>
+                            <a href="#">Returns</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Ultime Dèmarche.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#"><i data-lucide="instagram"></i></a>
+                        <a href="#"><i data-lucide="twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
